@@ -42,6 +42,14 @@ This is our own reading, so check it: the full answers are in `results/longmemev
 |---|---|---|
 | `32260d93` what to watch tonight | stand-up on Netflix | knew the preference and still put a crime series on another service first |
 
+**What we did not check**
+
+We read the 16 deductions, not the 484 answers the official judge accepted. The two newer judges read all 500. Of those 484,
+Gemini 3 Flash rejects one and GPT-5.6 Luna rejects two. They agree on one: `gpt4_483dd43c`, which show the user started first,
+where our answer says it cannot tell. Luna also rejects `a1cc6108`, where we answered "about 11" and explained why it could be 10.
+A judge that only sees the expected answer cannot notice when that answer is wrong in our favor. Data:
+`results/longmemeval-s/second-judges`.
+
 ## The judge and the 30 days
 
 Question `08f4fc43` expects "30 days. 31 days (including the last day) is also acceptable." We gave the official judge
