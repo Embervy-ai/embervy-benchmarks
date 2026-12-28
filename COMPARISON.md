@@ -12,7 +12,7 @@ found no statement. If something here is wrong or out of date, open an issue and
 | [Omega, reconstructive mode](https://futureagi.com/research/omega-technical-report/) | 75.7 | Opus 5.5 and Sonnet 5.5 | highest of three, GPT-5.6 Luna | no | several versions run; an earlier one scored 67.3 |
 | [MeMoon](https://harnessrouter.ai/memory/beam-10m) | 75.0 | – | – | not found | – |
 | **Embervy 1.0.18** | **74.2** | Opus 5.6 | Gemini 3 Flash | **yes** | **no** |
-| [Graphon](https://graphonlabs.ai) | 73.0 | – | Gemini 3 Flash | yes, 19 of 1,300 partly redacted; prompt not published | – |
+| [Graphon](https://graphonlabs.ai) | 73.0 | – | Gemini 3 Flash | no: 19 of 1,300 answers partly redacted; prompt and answer model not published | – |
 | [Stash](https://www.joinstash.ai/blog/state-of-the-art-beam-10m) | 72.6 | Kimi K3 | – | not found | – |
 | [Supermemory](https://supermemory.ai/research/runs/beam-10m/) | 70.5, on 193 of 200 | Sonnet 5.5 | gpt-4.1-mini | – | yes |
 | [Mastra](https://github.com/mastra-ai/observational-memory-beam) | 66.4, mean of two | Opus 5.5 | Gemini 3 Flash | no | fixes found while running BEAM, per README |
@@ -30,11 +30,13 @@ public.
 |---|---:|---:|---|---|
 | [MeMoon](https://harnessrouter.ai/memory/beam-1m) | 84.3 | 82.2 | not found | – |
 | [StudioMeyer](https://github.com/mohammadtavakoli78/BEAM/issues/21) | 83.9 | – | yes | yes, on chats 1 to 10; 82.9 on the other ten |
-| [Graphon](https://graphonlabs.ai) | 83.3 | 80.7 | yes | – |
+| [Graphon](https://graphonlabs.ai) | 83.3 | 80.7 | no: 5 of 400 and 10 of 700 partly redacted; prompt and answer model not published | – |
 | [Mastra](https://github.com/mastra-ai/observational-memory-beam) | 83.3 | 80.6 | no | fixes found while running BEAM, per README |
 | **Embervy 1.0.18** | **81.9** | **79.8** | **yes** | **no** |
 | [Stash](https://www.joinstash.ai/blog/state-of-the-art-beam-10m) | 80.1 | 76.9 | not found | – |
 | [Hindsight](https://github.com/hindsightai/agent-memory-benchmark) | 73.4 | 73.9 | yes | – |
+
+Of the systems that publish every answer in full, StudioMeyer has the highest score at 100K and Embervy at 1M.
 
 StudioMeyer scores event ordering more strictly than we do. Counted our way, it reaches 86.0. With ExaBase's prompts, several systems
 score between 85 and 92 on these two tiers; we have not run them there.
