@@ -123,4 +123,11 @@ and no memory 18.7%. If everything fits into the context window, you do not need
 
 Found a mistake? Please open an issue. That includes mistakes about your own system.
 
-Embervy itself is source-available and free for personal use. Licenses for this repository: [LICENSE.md](LICENSE.md).
+## Run it yourself
+
+At home, Embervy is free: build it from the [source-available repository](https://github.com/Embervy-ai/embervy).
+
+At work, a company can evaluate that code for 30 days, one house, without a license. After that, it is €149 per house per month or €1,490
+per year: [Embervy for business](https://embervy.ai/business). The Quickstart installer and add-ons are not part of the trial.
+
+Licenses for this benchmark repository: [LICENSE.md](LICENSE.md).
