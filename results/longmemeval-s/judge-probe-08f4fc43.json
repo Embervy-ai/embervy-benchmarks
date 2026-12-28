@@ -1,0 +1,86 @@
+{
+ "question_id": "08f4fc43",
+ "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+ "gold": "30 days. 31 days (including the last day) is also acceptable.",
+ "judge": "gpt-4o-2024-08-06",
+ "temperature": 0,
+ "template": "official evaluate_qa.py",
+ "runs_per_answer": 10,
+ "results": [
+  {
+   "answer": "30 days",
+   "verdicts": [
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "answer": "31 days",
+   "verdicts": [
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "answer": "30 days, from January 2 to February 1.",
+   "verdicts": [
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No"
+   ]
+  },
+  {
+   "answer": "**30 days**, going by the dates you gave me: Sunday mass at St. Mary's on January 2nd and the Ash Wednesday service at the cathedral on February 1st.",
+   "verdicts": [
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "answer": "**30 days**, going by the dates you gave me: Sunday mass at St. Mary's on January 2nd and the Ash Wednesday service at the cathedral on February 1st.\n\nThose dates don't quite match the 2023 calendar, though. January 2nd was a Monday, and Ash Wednesday falls on February 22nd, which is still two days away. If either date was a slip, the count would change, so let me know if you'd like me to redo it.",
+   "verdicts": [
+    "No",
+    "No.",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No"
+   ]
+  }
+ ]
+}

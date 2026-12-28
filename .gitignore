@@ -1,0 +1,5 @@
+__pycache__/
+harness/**/data/
+harness/**/houses*/
+*.sqlite*
+.env
