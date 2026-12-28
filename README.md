@@ -43,11 +43,13 @@ cd embervy-benchmarks && python3 verify.py
 | Graphon, same answers judged by GPT-5.6 Luna | 80.91 | 79.85 | 68.68 | −12.2 |
 | Mastra, as published, Gemini 3 Flash | 83.3 | 80.6 | 66.4 | −16.9 |
 
-At 100K and 1M, Graphon and Mastra score higher than we do, and so do others. At 10M, ours is the highest score among the
-systems we found that publish every answer, but it cannot be told apart from Graphon's: we are 1.2 points ahead, in only four
-of the ten conversations, and the 95% interval runs from −3.9 to +6.4. The difference in how much the two lose from 100K to 10M is
-not established either (2.6 points, give or take 4.9). Higher blind claims exist without published answers. All of them
-are in [COMPARISON.md](COMPARISON.md).
+At 100K and 1M, Graphon and Mastra score higher than we do, and so do others. Mastra does not publish its answers. Graphon's are
+partly redacted (19 of 1,300), and its prompt and answer model are not published. Among the systems we found that publish every
+answer in full, ours is the highest score at 1M and at 10M.
+
+At 10M we are 1.2 points ahead of Graphon. That is too close to call: we lead in only four of the ten conversations, and the 95%
+interval runs from −3.9 to +6.4. The difference in how much the two lose from 100K to 10M is not established either (2.6 points, give or
+take 4.9). Higher blind claims exist without published answers. All of them are in [COMPARISON.md](COMPARISON.md).
 
 **What the memory adds.** The same questions, answered from a single search in the archive, without the resident agent
 and its notes, score 77.55 at 100K and 63.14 at 10M. The full house adds 4.4 points on the short histories and 11.1 on the
