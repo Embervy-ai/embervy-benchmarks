@@ -29,7 +29,7 @@ public.
 | System | 100K | 1M | Every answer published | Adjusted on this test |
 |---|---:|---:|---|---|
 | [MeMoon](https://harnessrouter.ai/memory/beam-1m) | 84.3 | 82.2 | not found | – |
-| [StudioMeyer](https://github.com/mohammadtavakoli78/BEAM/issues/21) | 83.9 | [84.8](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) | yes | 100K: yes, on chats 1 to 10; 82.9 on the other ten. 1M: – |
+| [StudioMeyer](https://github.com/mohammadtavakoli78/BEAM/issues/21) | 83.9 | [84.8](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) | yes | 100K: yes, on chats 1 to 10; 82.9 on the other ten. 1M: yes, after a first run that scored 83.9 before anyone there had read the questions ([StudioMeyer's answer](https://github.com/Embervy-ai/embervy-benchmarks/issues/1)) |
 | [Graphon](https://graphonlabs.ai) | 83.3 | 80.7 | no: 5 of 400 and 10 of 700 partly redacted; prompt and answer model not published | – |
 | [Mastra](https://github.com/mastra-ai/observational-memory-beam) | 83.3 | 80.6 | no | fixes found while running BEAM, per README |
 | **Embervy 1.0.18** | **81.9** | **79.8** | **yes** | **no** |
