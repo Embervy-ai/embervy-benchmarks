@@ -45,7 +45,7 @@ cd embervy-benchmarks && python3 verify.py
 
 At 100K and 1M, Graphon and Mastra score higher than we do, and so do others. Mastra does not publish its answers. Graphon's are
 partly redacted (19 of 1,300), and its prompt and answer model are not published. Among the systems we found that publish every
-answer in full, ours is the highest score at 1M and at 10M.
+answer in full, StudioMeyer has the highest score at 100K and 1M, and ours is the highest at 10M.
 
 At 10M we are 1.2 points ahead of Graphon. That is too close to call: we lead in only four of the ten conversations, and the 95%
 interval runs from −3.9 to +6.4. The difference in how much the two lose from 100K to 10M is not established either (2.6 points, give or

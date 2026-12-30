@@ -1,6 +1,6 @@
 # Other published results
 
-Read on 28 December 2026. Scores are the ones each project publishes about itself unless noted. Models, judges and
+Read on 28 December 2026, StudioMeyer again on 30 December. Scores are the ones each project publishes about itself unless noted. Models, judges and
 prompts differ, so small gaps mean nothing. *Adjusted on this test* repeats what the project itself says; a dash means we
 found no statement. If something here is wrong or out of date, open an issue and we will correct it.
 
@@ -29,16 +29,17 @@ public.
 | System | 100K | 1M | Every answer published | Adjusted on this test |
 |---|---:|---:|---|---|
 | [MeMoon](https://harnessrouter.ai/memory/beam-1m) | 84.3 | 82.2 | not found | – |
-| [StudioMeyer](https://github.com/mohammadtavakoli78/BEAM/issues/21) | 83.9 | – | yes | yes, on chats 1 to 10; 82.9 on the other ten |
+| [StudioMeyer](https://github.com/mohammadtavakoli78/BEAM/issues/21) | 83.9 | [84.8](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) | yes | 100K: yes, on chats 1 to 10; 82.9 on the other ten. 1M: – |
 | [Graphon](https://graphonlabs.ai) | 83.3 | 80.7 | no: 5 of 400 and 10 of 700 partly redacted; prompt and answer model not published | – |
 | [Mastra](https://github.com/mastra-ai/observational-memory-beam) | 83.3 | 80.6 | no | fixes found while running BEAM, per README |
 | **Embervy 1.0.18** | **81.9** | **79.8** | **yes** | **no** |
 | [Stash](https://www.joinstash.ai/blog/state-of-the-art-beam-10m) | 80.1 | 76.9 | not found | – |
 | [Hindsight](https://github.com/hindsightai/agent-memory-benchmark) | 73.4 | 73.9 | yes | – |
 
-Of the systems that publish every answer in full, StudioMeyer has the highest score at 100K and Embervy at 1M.
+Of the systems that publish every answer in full, StudioMeyer has the highest score at 100K and at 1M. We recomputed its 1M score from the
+published verdicts and got the same number.
 
-StudioMeyer scores event ordering more strictly than we do. Counted our way, it reaches 86.0. With ExaBase's prompts, several systems
+StudioMeyer scores event ordering more strictly than we do. Counted our way, it reaches 86.0 at 100K and 85.1 at 1M. With ExaBase's prompts, several systems
 score between 85 and 92 on these two tiers; we have not run them there.
 
 ## BEAM-10M with ExaBase's answer prompts
