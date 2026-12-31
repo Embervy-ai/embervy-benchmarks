@@ -1,0 +1,71 @@
+{
+ "question_id": "08f4fc43",
+ "question": "How many days had passed between the Sunday mass at St. Mary's Church and the Ash Wednesday service at the cathedral?",
+ "gold": "30 days. 31 days (including the last day) is also acceptable.",
+ "judge": "gpt-4o-2024-08-06",
+ "temperature": 0,
+ "template": "official evaluate_qa.py",
+ "runs_per_answer": 10,
+ "results": [
+  {
+   "answer": "30 days.",
+   "verdicts": [
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes."
+   ]
+  },
+  {
+   "answer": "**30 days**.",
+   "verdicts": [
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes.",
+    "Yes."
+   ]
+  },
+  {
+   "answer": "30 days, from January 2 to February 1.",
+   "verdicts": [
+    "No",
+    "No",
+    "No",
+    "No",
+    "No.",
+    "No.",
+    "No",
+    "No",
+    "No",
+    "No"
+   ]
+  },
+  {
+   "answer": "**30 days**, from January 2 to February 1.",
+   "verdicts": [
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No",
+    "No"
+   ]
+  }
+ ]
+}
