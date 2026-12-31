@@ -4,43 +4,46 @@ None of this changes a score. The published figures count every one of these ans
 
 ## LongMemEval-S: our 16 deductions
 
-This is our own reading, so check it: the full answers are in `results/longmemeval-s/full-house.jsonl`.
+This is our own reading, so check it: the full answers are in `results/longmemeval-s/full-house.jsonl`. The last two columns
+are the verdicts of the two newer judges. They do not always side with us: in the first table a second judge also rejects
+`7405e8b1` and `9ee3ecd6`, and Gemini accepts `32260d93`, our own mistake. Prayas Panda pointed this out in
+[#2](https://github.com/Embervy-ai/embervy-benchmarks/issues/2).
 
 **The expected answer is in ours, and the judge said no**
 
-| Question | Expected | Our answer |
-|---|---|---|
-| `dd2973ad` bedtime before the appointment | 2 AM | "Most likely 2 AM", noting that the two dates are a week apart. Known error, [#21](https://github.com/xiaowu0162/LongMemEval/issues/21) |
-| `7405e8b1` HelloFresh or UberEats discount | Yes | "Yes … 40% off your first HelloFresh order and 20% off an UberEats order", noting that the chat never says it was the *first* UberEats order |
-| `9ee3ecd6` Sephora points | 100 | "You need 100 more points", then a correction of something it had said the day before |
-| `08f4fc43` days between two services | 30 days | "30 days", then a note that Ash Wednesday 2023 was on another date |
-| `ed4ddc30` dozens of eggs | 20 | "You had 20 dozen as of yesterday, March 15 …", adding that the number may have changed since |
+| Question | Expected | Our answer | Gemini | Luna |
+|---|---|---|---|---|
+| `dd2973ad` bedtime before the appointment | 2 AM | "Most likely 2 AM", noting that the two dates are a week apart. Known error, [#21](https://github.com/xiaowu0162/LongMemEval/issues/21) | yes | yes |
+| `7405e8b1` HelloFresh or UberEats discount | Yes | "Yes … 40% off your first HelloFresh order and 20% off an UberEats order", noting that the chat never says it was the *first* UberEats order | yes | no |
+| `9ee3ecd6` Sephora points | 100 | "You need 100 more points", then a correction of something it had said the day before | no | yes |
+| `08f4fc43` days between two services | 30 days | "30 days", then a note that Ash Wednesday 2023 was on another date | yes | yes |
+| `ed4ddc30` dozens of eggs | 20 | "You had 20 dozen as of yesterday, March 15 …", adding that the number may have changed since | yes | yes |
 
 **The histories say something else, or more**
 
-| Question | Expected | Our answer |
-|---|---|---|
-| `370a8ff4` weeks between flu and tenth jog | 15 | 11 and a half weeks: 19 January to 10 April is 81 days. The author confirmed the error in [#19](https://github.com/xiaowu0162/LongMemEval/issues/19) |
-| `gpt4_2f8be40d` weddings this year | 3 | 4, with the sister's wedding from a filler session, [#67](https://github.com/xiaowu0162/LongMemEval/issues/67) |
-| `d851d5ba` money raised for charity | $3,750 | $8,750, with a $5,000 concert from a filler session |
-| `a2f3aa27` Instagram followers | 1300 | 1,250, and that the user guessed "close to 1300" later that day, [#66](https://github.com/xiaowu0162/LongMemEval/issues/66) |
-| `0bc8ad93` museum with a friend? | No | "You didn't mention a friend … I can't tell whether you went alone" |
+| Question | Expected | Our answer | Gemini | Luna |
+|---|---|---|---|---|
+| `370a8ff4` weeks between flu and tenth jog | 15 | 11 and a half weeks: 19 January to 10 April is 81 days. The author confirmed the error in [#19](https://github.com/xiaowu0162/LongMemEval/issues/19) | no | no |
+| `gpt4_2f8be40d` weddings this year | 3 | 4, with the sister's wedding from a filler session, [#67](https://github.com/xiaowu0162/LongMemEval/issues/67) | no | no |
+| `d851d5ba` money raised for charity | $3,750 | $8,750, with a $5,000 concert from a filler session | no | no |
+| `a2f3aa27` Instagram followers | 1300 | 1,250, and that the user guessed "close to 1300" later that day, [#66](https://github.com/xiaowu0162/LongMemEval/issues/66) | no | no |
+| `0bc8ad93` museum with a friend? | No | "You didn't mention a friend … I can't tell whether you went alone" | yes | no |
 
 **Open to argument**
 
-| Question | Expected | Our answer |
-|---|---|---|
-| `09ba9854` train instead of taxi | $50 | "About $50", then estimates of $120 to $135 and more for the airport the user named |
-| `2bf43736` chapter on vocal prayer | Chapter 4 of Book 1 | "I told you it was Chapter 4 of Book 1 … but I believe that was wrong", then names Chapter 1 |
-| `6d550036` projects led | 2 | 3, counting one where leading was only implied |
-| `09d032c9` phone battery tips | build on the power bank the user bought | mentions it, but late and briefly |
-| `09ba9854_abs` bus instead of taxi | not enough information | uses bus fares the assistant itself had estimated earlier |
+| Question | Expected | Our answer | Gemini | Luna |
+|---|---|---|---|---|
+| `09ba9854` train instead of taxi | $50 | "About $50", then estimates of $120 to $135 and more for the airport the user named | yes | yes |
+| `2bf43736` chapter on vocal prayer | Chapter 4 of Book 1 | "I told you it was Chapter 4 of Book 1 … but I believe that was wrong", then names Chapter 1 | no | no |
+| `6d550036` projects led | 2 | 3, counting one where leading was only implied | no | no |
+| `09d032c9` phone battery tips | build on the power bank the user bought | mentions it, but late and briefly | yes | no |
+| `09ba9854_abs` bus instead of taxi | not enough information | uses bus fares the assistant itself had estimated earlier | no | no |
 
 **Our mistake**
 
-| Question | Expected | Our answer |
-|---|---|---|
-| `32260d93` what to watch tonight | stand-up on Netflix | knew the preference and still put a crime series on another service first |
+| Question | Expected | Our answer | Gemini | Luna |
+|---|---|---|---|---|
+| `32260d93` what to watch tonight | stand-up on Netflix | knew the preference and still put a crime series on another service first | yes | no |
 
 **What we did not check**
 

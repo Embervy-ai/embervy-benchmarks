@@ -99,6 +99,10 @@ their answers:
 | [augmem](https://github.com/xiaowu0162/LongMemEval/issues/68) | 98.0 | 98.4 | 98.2 |
 | Embervy | 96.8 | 98.2 | 97.4 |
 
+The three judges split on 11 of our 500 answers, on 4 of Basira's and 5 of augmem's. Pairwise agreement beyond chance (Cohen's
+kappa) is 0.63 to 0.75 for ours, 0.66 to 0.83 and 0.77 to 0.84 for theirs. A majority of the three gives 97.4, 99.0 and 98.4, the
+same order. Computed by Prayas Panda in [#2](https://github.com/Embervy-ai/embervy-benchmarks/issues/2).
+
 Both report that they adjusted their setup on missed LongMemEval-S questions; before that they reported 96.2 to 96.4
 and 94.6. On the 267 questions augmem had set aside and never looked at, it scores 98.1 against our 95.5. Among the systems we
 found that publish every answer and do not report adjusting to this test, ours is the highest.
