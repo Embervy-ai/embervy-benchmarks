@@ -5,6 +5,7 @@ No API keys, no network, no dependencies. Python 3.9 or newer.
 
   python3 verify.py            print all tables and check them against the README figures
   python3 verify.py --items    also recompute each BEAM question from its single rubric verdicts
+                               and list the LongMemEval-S questions the three judges split on
 """
 import collections, gzip, json, math, os, random, sys
 
@@ -59,6 +60,20 @@ def t_interval(diffs):
     return m, m - h, m + h
 
 
+def check_t(label, got, want):
+    """Mean, low and high end of a t interval; a shorter want checks only the first of them."""
+    marks = {check(f"{label} {x}", g, w, 1) for x, g, w in zip(("mean", "low", "high"), got, want)}
+    return "ok" if marks == {"ok"} else "MISMATCH"
+
+
+def kappa(z, a, b):
+    """Cohen's kappa: how far two judges' yes/no verdicts agree beyond chance."""
+    n = len(z)
+    p, q = sum(r[a] for r in z) / n, sum(r[b] for r in z) / n
+    chance = p * q + (1 - p) * (1 - q)
+    return (sum(r[a] == r[b] for r in z) / n - chance) / (1 - chance)
+
+
 def by_chat(data, value):
     chats = collections.defaultdict(list)
     for r in data:
@@ -110,16 +125,18 @@ for k, want in (("10M", 16), ("10M cat", 11), ("10M exa", 56)):
     print(f"  {k:8s} hinted questions with full marks and no lookup by the agent: {n} of 120")
 
 A, B, C = (by_chat(data[k], lambda r: r["partial"]) for k in ("10M", "10M cat", "10M exa"))
-for label, x, y in (("category instructions minus blind", B, A), ("hints added to those instructions", C, B), ("ExaBase prompts minus blind", C, A)):
-    print("  %-38s %+5.2f (t interval over ten chats %+.1f to %+.1f), higher in %d of 10" % ((label,) + t_interval([x[c] - y[c] for c in A]) + (sum(x[c] > y[c] for c in A),)))
+for label, x, y, want in (("category instructions minus blind", B, A, (5.3, -0.2, 10.8)), ("hints added to those instructions", C, B, (10.0, 6.5, 13.6)), ("ExaBase prompts minus blind", C, A, (15.4, 11.3, 19.4))):
+    d = t_interval([x[c] - y[c] for c in A])
+    print("  %-38s %+5.2f (t interval over ten chats %+.1f to %+.1f), higher in %d of 10  %s" % ((label,) + d + (sum(x[c] > y[c] for c in A), check_t(label, d, want))))
 
 print("\nBEAM, archive only (one search, no resident, no working memory)")
-for t, want in (("100K", (77.55, 74.48)), ("10M", (63.14, 59.99))):
+for t, want, gain in (("100K", (77.55, 74.48), (4.4,)), ("10M", (63.14, 59.99), (11.1, 6.4, 15.7))):
     a = rows(f"beam/archive-only/{t}.jsonl")
     p, s = mean(r["partial"] for r in a), mean(r["strict"] for r in a)
     print(f"  {t:5s} n={len(a)}  {p:.2f} (strict {s:.2f})  {check(f'archive {t}', p, want[0])} {check(f'archive {t} strict', s, want[1])}")
     h, z = by_chat(data[t], lambda r: r["partial"]), by_chat(a, lambda r: r["partial"])
-    print("        full house minus archive %+5.2f (t interval over chats %+.1f to %+.1f)" % t_interval([h[c] - z[c] for c in h]))
+    d = t_interval([h[c] - z[c] for c in h])
+    print("        full house minus archive %+5.2f (t interval over chats %+.1f to %+.1f)  %s" % (d + (check_t(f"full house minus archive {t}", d, gain),)))
 
 print("\nBEAM, question by question against Graphon (their published answers, same two judges)")
 for t, want in (("100K", (83.30, 80.91)), ("1M", (80.73, 79.85)), ("10M", (72.95, 68.68))):
@@ -129,7 +146,10 @@ for t, want in (("100K", (83.30, 80.91)), ("1M", (80.73, 79.85)), ("10M", (72.95
     gm, gl = mean(r["gemini_partial_published_by_graphon"] for r in g.values()), mean(r["luna_partial"] for r in g.values())
     out = []
     h, z = by_chat(data[t], lambda r: r["partial"]), by_chat(data[t], lambda r: g[r["question_id"]]["gemini_partial_published_by_graphon"])
-    out_t = "t interval over chats %+.2f (%+.1f to %+.1f), ahead in %d of %d" % (t_interval([h[c] - z[c] for c in h]) + (sum(h[c] > z[c] for c in h), len(h)))
+    lead, ahead = t_interval([h[c] - z[c] for c in h]), sum(h[c] > z[c] for c in h)
+    out_t = "t interval over chats %+.2f (%+.1f to %+.1f), ahead in %d of %d" % (lead + (ahead, len(h)))
+    if t == "10M":
+        out_t += f"  {check_t('Embervy minus Graphon 10M', lead, (1.2, -3.9, 6.4))} {check('chats ahead of Graphon 10M', ahead, 4, 0)}"
     for ours, key in ((lambda r: r["partial"], "gemini_partial_published_by_graphon"), (lambda r: l[r["question_id"]], "luna_partial")):
         d = [{"chat_id": r["chat_id"], "d": ours(r) - g[r["question_id"]][key]} for r in data[t]]
         lo, hi = bootstrap(d, "d")
@@ -162,6 +182,17 @@ for n, want in (("embervy", (484, 491, 487)), ("basira", (493, 495, 495)), ("aug
     for x, g, w in zip(("gpt-4o", "Gemini", "Luna"), v, want):
         check(f"{n} {x}", g, w, 0)
     print(f"    {n:32s} {v[0] / 5:6.1f} {v[1] / 5:16.1f} {v[2] / 5:14.1f}      on the 356: {sum(r['gpt4o'] for r in z if r['question_id'] not in seen)}")
+print("  agreement of the three judges        kappa gpt-4o/Gemini  gpt-4o/Luna  Gemini/Luna   split   majority of 3")
+for n, want, want_split, want_maj in (("embervy", (0.63, 0.75, 0.72), 11, 97.4), ("basira", (0.66, 0.83, 0.80), 4, 99.0), ("augmem", (0.77, 0.84, 0.82), 5, 98.4)):
+    z = rows(f"longmemeval-s/second-judges/{n}.jsonl")
+    pairs = (("gpt4o", "gemini"), ("gpt4o", "luna"), ("gemini", "luna"))
+    v = [kappa(z, x, y) for x, y in pairs]
+    split = [r["question_id"] for r in z if not r["gpt4o"] == r["gemini"] == r["luna"]]
+    maj = mean(r["gpt4o"] + r["gemini"] + r["luna"] >= 2 for r in z)
+    marks = {check(f"{n} kappa {x}-{y}", g, w) for (x, y), g, w in zip(pairs, v, want)} | {check(f"{n} split", len(split), want_split, 0), check(f"{n} majority of 3", maj, want_maj, 1)}
+    print(f"    {n:32s} {v[0]:19.2f} {v[1]:12.2f} {v[2]:12.2f} {len(split):7d} {maj:15.1f}   {'ok' if marks == {'ok'} else 'MISMATCH'}")
+    if "--items" in sys.argv:
+        print(f"      split: {' '.join(split)}")
 z = rows("longmemeval-s/archive-only.jsonl")
 for m, want in (("gpt-6.1-sol", 436), ("gemini-4-hydrogen", 433)):
     n = sum(r["answers"][m]["correct"] for r in z)
